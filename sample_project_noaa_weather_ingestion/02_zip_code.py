@@ -36,7 +36,7 @@ if "_rescued_data" in df_clean.columns:
     df_clean = df_clean.drop("_rescued_data")
 
 # Append to the zip_code table in bronze_noaa schema
-target_table = "leigh_robertson_fevm_catalog.bronze_noaa.zip_code"
+#target_table = "leigh_robertson_fevm_catalog.bronze_noaa.zip_code"
 df_clean.write.mode("append").saveAsTable(target_table)
 
 print(f"Appended {df_clean.count()} rows to {target_table}")

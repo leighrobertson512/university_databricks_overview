@@ -4,6 +4,11 @@
 # environment_version = "5"
 # ///
 # MAGIC %sql 
+# MAGIC DESCRIBE HISTORY leigh_robertson_fevm_catalog.silver_noaa.forecasts_expanded
+
+# COMMAND ----------
+
+# MAGIC %sql 
 # MAGIC SELECT count(*)
 # MAGIC FROM leigh_robertson_fevm_catalog.bronze_noaa.forecasts
 
@@ -26,10 +31,24 @@
 # COMMAND ----------
 
 # MAGIC %sql 
-# MAGIC SELECT max(forecastDateLocal)
+# MAGIC SELECT max(audit_update_ts)
+# MAGIC FROM leigh_robertson_fevm_catalog.silver_noaa.forecasts_expanded
+
+# COMMAND ----------
+
+# MAGIC %sql 
+# MAGIC SELECT max(startTime)
 # MAGIC FROM leigh_robertson_fevm_catalog.silver_noaa.forecasts_expanded
 # MAGIC --GROUP BY ALL 
 # MAGIC --WHERE audit_update_ts >= '2026-09-16T18:38:16.350+00:00'
+
+# COMMAND ----------
+
+# MAGIC %sql 
+# MAGIC SELECT max(forecastDateLocal)
+# MAGIC FROM leigh_robertson_fevm_catalog.silver_noaa.forecasts_expanded
+# MAGIC --GROUP BY ALL 
+# MAGIC WHERE audit_update_ts >= '2026-09-16T18:38:16.350+00:00'
 
 # COMMAND ----------
 
